@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08131c">
+<title>Power Intelligence | Assignment 1 Walkthrough</title>
+<style>
+  :root{--bg:#07121a;--panel:#0e1d27;--panel2:#122631;--line:#26404b;--text:#eff6f3;--muted:#a0b3b7;--lime:#c7f36b;--cyan:#66d5d1;--blue:#83aaff;--amber:#ffc979;--red:#ff8e8e;--purple:#c49bff;--max:1420px}
+  *{box-sizing:border-box}html,body{height:100%;margin:0}body{background:radial-gradient(ellipse at 9% 3%,#17323b 0,transparent 34%),radial-gradient(ellipse at 96% 4%,#132d43 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.005em;overflow:hidden}button{font:inherit}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.deck{height:100%;display:grid;grid-template-rows:54px 1fr 58px;max-width:1920px;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3vw,48px);border-bottom:1px solid #ffffff0d;background:#08131caa;backdrop-filter:blur(12px);z-index:5}.brand{display:flex;align-items:center;gap:10px;color:#dce8e5;font-size:10px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}.brand-symbol{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:var(--lime);color:#102019}.brand-symbol svg{width:16px;height:16px}.topmeta{display:flex;align-items:center;gap:18px;color:#87a0a8;font-size:10px;letter-spacing:.07em;text-transform:uppercase}.topmeta strong{color:#cce8d4;font-weight:650}.keyhint{border:1px solid #28424c;border-radius:7px;padding:5px 8px;color:#a9b9be}.stage{position:relative;min-height:0;overflow:hidden}.slide{position:absolute;inset:0;display:none;max-width:var(--max);width:100%;height:100%;margin:auto;padding:clamp(26px,4.7vh,58px) clamp(24px,5.1vw,82px) 52px;overflow:auto;scrollbar-width:thin;scrollbar-color:#36525b transparent}.slide.active{display:block;animation:enter .25s ease-out}@keyframes enter{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.kicker{display:flex;align-items:center;gap:9px;margin-bottom:13px;color:var(--cyan);font-size:10px;font-weight:750;letter-spacing:.18em;text-transform:uppercase}.kicker:before{content:"";width:18px;height:1px;background:var(--cyan)}h1,h2,h3,p{margin-top:0}h1{max-width:860px;margin-bottom:14px;font-size:clamp(36px,5.1vw,68px);line-height:1.03;letter-spacing:-.055em;font-weight:680}h1 em{color:var(--lime);font-style:normal}.slide-title{max-width:1060px;margin:0 0 9px;font-size:clamp(28px,3.3vw,44px);line-height:1.08;letter-spacing:-.04em;font-weight:670}.subtitle{max-width:900px;margin:0 0 27px;color:#a9bdc1;font-size:clamp(13px,1.3vw,17px)}.muted{color:var(--muted)}.small{font-size:11px;color:var(--muted)}.micro{font-size:9px;color:#87a0a6}.lime{color:var(--lime)}.cyan{color:var(--cyan)}.amber{color:var(--amber)}.red{color:var(--red)}.number{font-variant-numeric:tabular-nums}.rule{height:1px;background:linear-gradient(90deg,#38545d,transparent);margin:18px 0 20px}.eyebrow{color:#84a0a7;font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}.grid2{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(18px,3vw,42px);align-items:start}.grid2.equal{grid-template-columns:1fr 1fr}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.panel{padding:17px 18px;border:1px solid #27414b;border-radius:15px;background:linear-gradient(145deg,#12242d,#0c1a23);box-shadow:0 14px 35px #0002}.panel h3{margin:0 0 7px;font-size:13px;font-weight:680;letter-spacing:-.015em}.panel p:last-child{margin-bottom:0}.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid #29454d;border-radius:99px;background:#10242b;color:#adccca;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.tag-dot{width:6px;height:6px;background:var(--lime);border-radius:50%}.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{padding:14px 15px 12px;border-top:1px solid #33515a;background:linear-gradient(130deg,#12252e,#0c1921)}.metric strong{display:block;font-size:clamp(24px,3vw,40px);line-height:1.04;letter-spacing:-.045em;font-weight:690}.metric span{display:block;margin-top:6px;color:#9bb0b4;font-size:10px}.state-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.state-pill{padding:7px 10px;border:1px solid #2b464f;border-radius:7px;color:#bdcfce;font-size:11px}.two-col-list{display:grid;grid-template-columns:1fr 1fr;gap:9px 20px}.bullet{display:grid;grid-template-columns:10px 1fr;gap:9px;align-items:start;color:#d1dfdd;font-size:13px}.bullet:before{content:"";width:5px;height:5px;margin-top:7px;border-radius:50%;background:var(--cyan)}.bullet b{color:#f2f7f3}.callout{padding:12px 15px;border-left:2px solid var(--lime);background:linear-gradient(90deg,#17291f,#0e1c22);color:#c8d9d1;font-size:12px}.callout b{color:var(--lime)}.table{width:100%;border-collapse:collapse;font-size:11px}.table th{padding:8px 9px;text-align:left;color:#8fa7ad;font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;border-bottom:1px solid #36505a}.table td{padding:9px;border-bottom:1px solid #203640;color:#dce8e5;vertical-align:top}.table td.num,.table th.num{text-align:right;font-variant-numeric:tabular-nums}.table tr:last-child td{border-bottom:0}.table .total td{color:var(--lime);font-weight:700;border-top:1px solid #4a654e}.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:stretch;position:relative}.flow:before{content:"";position:absolute;left:16%;right:16%;top:27px;height:1px;background:linear-gradient(90deg,#46705f,#53a9a6,#6583bd);z-index:0}.flow-item{position:relative;z-index:1;min-width:0}.flow-card{display:block;width:100%;min-height:166px;padding:15px 17px;border:1px solid #31515a;border-radius:14px;background:linear-gradient(145deg,#11232b,#0d1c24);color:var(--text);text-align:left;cursor:pointer;transition:border .18s,transform .18s,background .18s,box-shadow .18s}.flow-card:hover,.flow-card.selected{border-color:var(--lime);background:linear-gradient(145deg,#172b2d,#102029);box-shadow:0 14px 32px #0003;transform:translateY(-2px)}.flow-card:focus-visible{outline:2px solid var(--lime);outline-offset:3px}.flow-index{display:grid;place-items:center;width:28px;height:28px;margin-bottom:16px;border:1px solid #a2d981;border-radius:9px;background:#1a3228;color:var(--lime);font-size:10px;font-weight:800}.flow-name,.flow-table,.flow-foot{display:block;max-width:100%;white-space:normal}.flow-name{font-size:19px;line-height:1.2;font-weight:720;letter-spacing:-.03em}.flow-table{margin-top:8px;color:#a3b8bc;font-size:11px;line-height:1.45}.flow-foot{margin-top:12px;padding-top:10px;border-top:1px solid #ffffff12;color:#c3d5d2;font-size:10px;line-height:1.45}.flow-detail{min-height:67px;margin-top:13px;padding:13px 15px;border:1px solid #233e47;border-radius:11px;background:#0b1820;color:#adbec2;font-size:11px;line-height:1.65}.flow-detail b{color:var(--lime)}.flow-detail code{padding:2px 5px;border:1px solid #29434a;border-radius:5px;background:#10232b;color:#d8e9df;font:10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace}.arrow{position:absolute;right:-23px;top:81px;color:#8dc9ba;font-size:18px}.spark{position:relative;height:130px;margin-top:7px;padding:8px 6px 20px;border-bottom:1px solid #39515a}.spark svg{width:100%;height:100%;overflow:visible}.axis-label{position:absolute;bottom:3px;color:#79939a;font-size:8px}.axis-label.left{left:3px}.axis-label.right{right:3px}.bar-list{display:grid;gap:10px}.bar-row{display:grid;grid-template-columns:137px 1fr 84px;gap:10px;align-items:center;font-size:10px}.bar-name{color:#b4c6c7}.bar-track{height:8px;border-radius:20px;background:#1c3039;overflow:hidden}.bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#52beb9,#c7f36b)}.bar-num{text-align:right;color:#e5efea;font-variant-numeric:tabular-nums}.outage-list{display:grid;gap:12px}.outage-row{display:grid;grid-template-columns:106px 1fr 70px;gap:8px;align-items:center}.outage-name{font-size:10px;color:#c2d0cf}.outage-track{height:7px;border-radius:10px;background:#233740;overflow:hidden}.outage-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#66d5d1,#ffc979)}.outage-pct{text-align:right;font-size:10px;color:#e5efea;font-variant-numeric:tabular-nums}.legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:9px;font-size:9px;color:#94a9ad}.legend span:before{content:"";display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:2px;background:var(--lime)}.legend span:nth-child(2):before{background:var(--blue)}.legend span:nth-child(3):before{background:var(--cyan)}.stat-line{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.stat-line strong{font-size:25px;letter-spacing:-.04em}.stat-line span{font-size:10px;color:#9cb0b3}.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}.timeline-step{position:relative;padding:12px;border:1px solid #29434c;border-radius:10px;background:#0e1e26}.timeline-step:before{content:attr(data-step);display:grid;place-items:center;width:20px;height:20px;margin-bottom:9px;border-radius:6px;background:#233b3e;color:var(--lime);font-size:9px;font-weight:800}.timeline-step b{display:block;font-size:11px}.timeline-step p{margin:4px 0 0;color:#91a7ac;font-size:9px}.toggle{border:1px solid #446351;border-radius:8px;background:#14271e;color:var(--lime);padding:8px 11px;font-size:10px;font-weight:700;cursor:pointer}.toggle:hover{background:#1c3526}.before-after{display:grid;grid-template-columns:1fr 32px 1fr;align-items:center;gap:10px;margin-top:15px}.change-box{padding:17px;border:1px solid #34515a;border-radius:12px;background:#0d1b24}.change-box strong{display:block;font-size:30px;letter-spacing:-.04em}.change-box small{color:#90a7ac;font-size:9px}.change-arrow{text-align:center;color:var(--lime);font-size:20px}.footnote{margin-top:16px;color:#7e969d;font-size:9px;line-height:1.4}.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feature{padding:12px;border-left:2px solid #4c7477;background:#0e2027}.feature b{display:block;color:#e5f1ee;font-size:11px}.feature span{display:block;margin-top:3px;color:#92a9ad;font-size:9px}.ring{width:10px;height:10px;border:2px solid var(--lime);border-radius:50%;display:inline-block}.score-table td:first-child{font-weight:650}.score-table .ridge td{color:var(--lime)}.score-table .ridge td:first-child:before{content:"SELECTED  ";font-size:8px;letter-spacing:.07em;color:#9cdd95}.note-wrap{position:fixed;right:22px;top:70px;z-index:20;width:min(390px,calc(100vw - 32px));max-height:70vh;overflow:auto;padding:15px 17px;border:1px solid #426065;border-radius:13px;background:#10212aeF;box-shadow:0 15px 50px #0009}.note-wrap h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}.note-wrap p{font-size:12px;color:#d1ddda;margin:0}.footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:0 clamp(18px,3vw,48px);border-top:1px solid #ffffff0d;background:#08131cbb}.footer-left,.footer-right{display:flex;align-items:center;gap:8px;color:#849ba1;font-size:9px}.footer-right{justify-content:flex-end}.nav-btn{display:grid;place-items:center;width:34px;height:34px;border:1px solid #2b464e;border-radius:9px;background:#10212a;color:#e7f0ed;cursor:pointer}.nav-btn:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan)}.nav-btn:disabled{opacity:.35;cursor:default}.nav-dots{display:flex;align-items:center;gap:5px}.nav-dot{width:7px;height:7px;border:0;border-radius:50%;padding:0;background:#36515a;cursor:pointer}.nav-dot.active{width:20px;border-radius:6px;background:var(--lime)}.progress{position:absolute;left:0;top:0;height:2px;background:linear-gradient(90deg,var(--lime),var(--cyan));transition:width .25s}.counter{min-width:53px;text-align:center;color:#b6c6c7;font-size:10px;font-variant-numeric:tabular-nums}.foot-brand{color:#d2e1de;font-weight:700;letter-spacing:.1em}.cover{display:grid;grid-template-columns:1.08fr .92fr;gap:35px;align-items:center;height:100%;padding-bottom:28px}.cover-copy{position:relative;z-index:2}.cover h1{font-size:clamp(39px,5.4vw,74px);max-width:790px}.cover-sub{max-width:620px;margin:0;color:#abc0c2;font-size:clamp(14px,1.5vw,19px)}.cover-meta{display:flex;gap:9px;align-items:center;margin-top:26px;color:#8ba3a8;font-size:10px;letter-spacing:.09em;text-transform:uppercase}.cover-art{width:100%;height:auto;max-height:490px;overflow:visible}.badge{display:inline-flex;gap:6px;align-items:center;padding:5px 8px;border:1px solid #2a484a;border-radius:6px;background:#10251e;color:#badf9a;font-size:8px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.badge:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lime)}.repro-alert{padding:13px 14px;border:1px solid #805640;border-left:3px solid var(--amber);border-radius:9px;background:#251f1a;color:#f0d8bd;font-size:10px;line-height:1.55}.repro-alert b{color:#ffd28b}.slide-12 .slide-title{max-width:980px}
+  @media(max-width:900px){.grid2,.grid2.equal{grid-template-columns:1fr}.cover{grid-template-columns:1fr .65fr;gap:10px}.flow{gap:13px}.arrow{right:-14px}.bar-row{grid-template-columns:110px 1fr 68px}.slide{padding-left:28px;padding-right:28px}}
+  @media(max-width:620px){body{overflow:auto}.deck{min-height:100vh;height:100%;grid-template-rows:46px 1fr 52px}.topmeta .keyhint{display:none}.slide{padding:22px 17px 42px}.slide-title{font-size:27px}.subtitle{font-size:12px;margin-bottom:17px}.cover{display:block;padding-top:10px}.cover h1{font-size:42px}.cover-art{height:205px;margin-top:18px}.grid3,.metric-row{grid-template-columns:1fr}.two-col-list{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:9px}.flow:before{display:none}.flow-card{min-height:0;padding:11px}.flow-index{margin-bottom:7px}.arrow{display:none}.timeline{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:100px 1fr 61px}.outage-row{grid-template-columns:91px 1fr 52px}.footer{grid-template-columns:1fr auto}.footer-left{display:none}.footer-right{font-size:8px}.nav-dots{gap:3px}.nav-dot{width:5px;height:5px}.nav-dot.active{width:14px}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="deck">
+  <header class="topbar">
+    <div class="brand"><span class="brand-symbol"><svg viewBox="0 0 24 24" fill="none"><path d="M13.2 2.5 5.8 13h5l-.5 8.5L18.2 11h-5.1l.1-8.5Z" fill="currentColor"/></svg></span>Gridline <span style="color:#789098;font-weight:500">/ assignment 1 walkthrough</span></div>
+    <div class="topmeta"><strong>Product Lead &#183; Power</strong><span>Local data snapshot &#183; 24 Dec 2026</span><span class="keyhint">&#8592; &#8594; navigate &#183; N notes</span></div>
+  </header>
+  <main class="stage" id="stage">
+    <div class="progress" id="progress"></div>
+
+    <section class="slide active" data-title="Reliable power data, ready to explain">
+      <div class="cover">
+        <div class="cover-copy">
+          <div class="kicker">Assignment 1 Â· Product Lead Power</div>
+          <h1>Reliable power data, <em>ready to explain.</em></h1>
+          <p class="cover-sub">A daily state supply product, source-aware generation and outage context, plus a testable MCP forecast.</p>
+          <div class="cover-meta"><span class="badge">Local-first product</span><span>3 states</span><span>7-day view</span></div>
+          <div class="state-pills"><span class="state-pill">Karnataka</span><span class="state-pill">Maharashtra</span><span class="state-pill">Tamil Nadu</span></div>
+        </div>
+        <svg class="cover-art" viewBox="0 0 560 470" role="img" aria-label="Illustration of power nodes connected across a grid">
+          <defs><radialGradient id="glow"><stop stop-color="#66d5d1" stop-opacity=".32"/><stop offset="1" stop-color="#66d5d1" stop-opacity="0"/></radialGradient><linearGradient id="wire" x1="0" x2="1"><stop stop-color="#c7f36b"/><stop offset=".55" stop-color="#66d5d1"/><stop offset="1" stop-color="#83aaff"/></linearGradient></defs>
+          <circle cx="292" cy="222" r="225" fill="url(#glow)"/><circle cx="292" cy="222" r="171" fill="none" stroke="#3c6970" stroke-opacity=".38"/><circle cx="292" cy="222" r="127" fill="none" stroke="#3c6970" stroke-opacity=".3"/><circle cx="292" cy="222" r="82" fill="none" stroke="#3c6970" stroke-opacity=".22"/>
+          <g fill="none" stroke="url(#wire)" stroke-width="2"><path d="M75 325 173 265 251 302 329 214 432 250 503 156"/><path d="M103 145 173 265 246 173 329 214 401 98"/><path d="M173 265 200 386 329 214 375 360 432 250"/><path d="M246 173 292 222 352 140 432 250"/></g>
+          <g fill="#0d2028" stroke="#75ded1" stroke-width="2"><circle cx="75" cy="325" r="8"/><circle cx="103" cy="145" r="7"/><circle cx="173" cy="265" r="11"/><circle cx="200" cy="386" r="7"/><circle cx="246" cy="173" r="9"/><circle cx="251" cy="302" r="7"/><circle cx="292" cy="222" r="18"/><circle cx="329" cy="214" r="12"/><circle cx="352" cy="140" r="7"/><circle cx="375" cy="360" r="8"/><circle cx="401" cy="98" r="7"/><circle cx="432" cy="250" r="10"/><circle cx="503" cy="156" r="7"/></g>
+          <path d="m293 201-12 20h12l-2 20 17-25h-12l5-15Z" fill="#c7f36b"/>
+          <g fill="#d4e5df" font-family="Arial" font-size="10" letter-spacing="1.6"><text x="47" y="350">STATE LOAD</text><text x="401" y="278">PLANT OUTPUT</text><text x="340" y="383">MARKET PRICE</text><text x="72" y="129">REPORT</text></g>
+        </svg>
+      </div>
+      <aside class="speaker-notes" hidden><h3>Presenter notes</h3><p>Open with the product question. I built a local pipeline that distinguishes reported state supply from national generation and market prices. The deck follows the evidence from source reports to the dashboard and forecast.</p></aside>
+    </section>
+
+    <section class="slide" data-title="One state-day record keeps the measures clear">
+      <div class="kicker">01 Â· Product question</div>
+      <h2 class="slide-title">One state-day record keeps supply measures clear</h2>
+      <p class="subtitle">The target is a daily view of what was met and what was reported short. Required energy is a transparent calculation because PSP does not provide it directly in the selected state table.</p>
+      <div class="grid2">
+        <div>
+          <div class="metric-row">
+            <div class="metric"><span class="eyebrow">Reported energy met</span><strong class="cyan">MU</strong><span>Energy served in the day</span></div>
+            <div class="metric"><span class="eyebrow">Reported shortage</span><strong class="amber">MU</strong><span>Energy not met in the report</span></div>
+            <div class="metric"><span class="eyebrow">Calculated required</span><strong class="lime">MU</strong><span>Met + reported shortage</span></div>
+          </div>
+          <div class="callout" style="margin-top:15px"><b>Interpretation:</b> this is an assignment proxy for required energy, not an independently reported demand measure.</div>
+        </div>
+        <div class="panel">
+          <h3>Target row</h3>
+          <table class="table"><tbody>
+            <tr><td>Key</td><td>state + delivery_date</td></tr>
+            <tr><td>Dates</td><td>report_date and delivery_date retained separately</td></tr>
+            <tr><td>Energy</td><td>required MU Â· met MU Â· shortage MU</td></tr>
+            <tr><td>Context</td><td>peak demand met MW Â· drawal schedule MU Â· OD/UD MU</td></tr>
+            <tr><td>Trust</td><td>quality status Â· source file Â· SHA-256 lineage</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div class="state-pills"><span class="state-pill">Karnataka</span><span class="state-pill">Maharashtra</span><span class="state-pill">Tamil Nadu</span><span class="state-pill">21 state-day observations</span></div>
+      <aside class="speaker-notes" hidden><h3>Presenter notes</h3><p>Point out that energy and power have different units. MU is daily energy. MW is a capacity or power reading. The model does not infer state supply from national generation. State report date can differ from delivery date, so both are keys in the product.</p></aside>
+    </section>
+
+    <section class="slide" data-title="Three public sources cover different questions">
+      <div class="kicker">02 Â· Source selection</div>
+      <h2 class="slide-title">Three public sources cover different questions</h2>
+      <p class="subtitle">Choose each source for the measure it reports directly. Keep the sources complementary instead of forcing them into one artificial balance.</p>
+      <div class="grid3">
+        <article class="panel"><span class="eyebrow">State supply</span><h3 style="margin-top:8px">GRID-INDIA daily PSP</h3><p class="small">State energy met, shortage, demand met, drawal and OD/UD. National 15-minute TimeSeries and regional exchange sections add operational context.</p><p class="small"><b>Limit:</b> state required energy is not directly reported. TimeSeries generation is instantaneous MW, not state daily MU.</p><a href="https://grid-india.in/en/reports/daily-psp-report" target="_blank" rel="noreferrer">Open daily PSP reports â†—</a></article>
+        <article class="panel"><span class="eyebrow">Plant context</span><h3 style="margin-top:8px">CEA / NPP DGR2</h3><p class="small">Station and state generation actuals in MU, plus monitored and outage capacity. Adds conventional plant and outage detail that PSP state totals do not provide.</p><p class="small"><b>Limit:</b> hierarchy has state, plant and unit rows. The supplied sample has no wind or solar plant actuals and ends one report day earlier.</p><a href="https://www.npp.gov.in/publishedReports" target="_blank" rel="noreferrer">Open NPP published reports â†—</a></article>
+        <article class="panel"><span class="eyebrow">Market price</span><h3 style="margin-top:8px">IEX Day-Ahead Market</h3><p class="small">Daily MCP and weighted MCP, with bid and volume fields. Weighted MCP is the forecasting target and is a wholesale market measure.</p><p class="small"><b>Limit:</b> one year of daily history supports a baseline model, not a claim of robustness across market regimes.</p><a href="https://www.iexindia.com/market-data/day-ahead-market/market-snapshot" target="_blank" rel="noreferrer">Open IEX market snapshot â†—</a></article>
+      </div>
+      <div class="rule"></div>
+      <div class="grid2 equal"><div class="bullet"><span><b>Source rule:</b> source roles stay separate. Do not substitute regional exchange or national generation values for state supply.</span></div><div class="bullet"><span><b>Version rule:</b> when one source revises a business key, keep the new file version and let the latest successful ingestion win in Gold.</span></div></div>
+      <aside class="speaker-notes" hidden><h3>Presenter notes</h3><p>Explain why each source is fit for purpose. Grid-India has the state supply fields. CEA DGR2 has plant generation and outages. IEX directly supplies the target market price. Public report links are embedded in the slide so the panel can follow them.</p></aside>
+    </section>
+
+    <section class="slide" data-title="Bronze, Silver and Gold preserve the evidence trail">
+      <div class="kicker">03 Â· Data architecture</div>
+      <h2 class="slide-title">Bronze, Silver and Gold preserve the evidence trail</h2>
+      <p class="subtitle">Select a layer to see what changes there. Every curated measure can be traced back to source rows, dates and file versions.</p>
+      <div class="flow">
+        <div class="flow-item"><button class="flow-card selected" data-layer="bronze"><span class="flow-index">01</span><span class="flow-name">Bronze</span><span class="flow-table">DuckDB Â· raw source rows</span><span class="flow-foot">Payload Â· hash Â· file Â· row Â· run log</span></button><span class="arrow">â€º</span></div>
+        <div class="flow-item"><button class="flow-card" data-layer="silver"><span class="flow-index">02</span><span class="flow-name">Silver</span><span class="flow-table">Parsed Â· typed Â· quality flagged</span><span class="flow-foot">Date rules Â· units Â· hierarchy Â· lineage</span></button><span class="arrow">â€º</span></div>
+        <div class="flow-item"><button class="flow-card" data-layer="gold"><span class="flow-index">03</span><span class="flow-name">Gold</span><span class="flow-table">Analysis-ready DuckDB tables</span><span class="flow-foot">Selected versions Â· safe aggregates Â· forecast</span></button></div>
+      </div>
+      <div class="flow-detail" id="flowDetail"><b>Bronze:</b> <code>bronze.grid_india_consumption_raw</code>, <code>bronze.npp_india_raw</code>, and <code>bronze.iex_mcp_raw</code> retain parsed source payloads and file-level lineage. <code>bronze.ingestion_log</code> records success, failure and skip events.</div>
+      <div class="timeline">
+        <div class="timeline-step" data-step="A"><b>PSP</b><p>State position, intervals, IR-Line and CrossBorder</p></div>
+        <div class="timeline-step" data-step="B"><b>CEA / NPP</b><p>Plant generation and outage hierarchy</p></div>
+        <div class="timeline-step" data-step="C"><b>IEX</b><p>Daily market metrics and weighted MCP</p></div>
+        <div class="timeline-step" data-step="D"><b>Products</b><p>Executive dashboard and constrained QA agent</p></div>
+      </div>
+      <aside class="speaker-notes" hidden><h3>Presenter notes</h3><p>Click each layer. Bronze preserves input evidence. Silver standardizes fields while retaining lineage. Gold selects and aggregates data for decision use. Explain the grain rules: CEA generation totals use plant rows only; outage totals use state-total rows; no double counting of units.</p></aside>
+    </section>
+
+    <section class="slide" data-title="Quality checks make units and coverage explicit">
+      <div class="kicker">04 Â· Data quality</div>
+      <h2 class="slide-title">Quality checks make units and coverage explicit</h2>
+      <p class="subtitle">The pipeline flags what it can verify and leaves unknown values unknown. It does not make the data look more complete than the reports allow.</p>
+      <div class="grid2">
+        <div class="two-col-list">
+          <div class="bullet"><span><b>Interval coverage:</b> a complete PSP TimeSeries day has 96 unique 15-minute readings. Missing days remain flagged.</span></div>
+          <div class="bullet"><span><b>Date semantics:</b> report date and delivery date remain distinct, including the prior-day PSP relationship.</span></div>
+          <div class="bullet"><span><b>Null handling:</b> blanks stay null. The pipeline does not fill from another source or invent a zero.</span></div>
+          <div class="bullet"><span><b>Hierarchy:</b> CEA plant, unit and state summary rows remain separate to prevent double counting.</span></div>
+          <div class="bullet"><span><b>Version selection:</b> hash each file; preserve changed versions; Gold picks latest ingestion for the same key.</span></div>
+          <div class="bullet"><span><b>Units:</b> keep PSP instantaneous MW as mean MW. Do not convert it to daily MU without validating interval semantics.</span></div>
+        </div>
+        <div>
+          <div class="panel"><span class="eyebrow">Target measure caveat</span><h3 style="margin-top:8px">Required energy is derived</h3><div class="stat-line"><strong class="cyan">Met MU</strong><span>+</span><strong class="amber">Shortage MU</strong><span>=</span><strong class="lime">Required MU</strong></div><p class="small" style="margin-top:10px">The PSP state table has no direct required-energy field. Label the sum as calculated in Silver and Gold.</p></div>
+          <div class="repro-alert" style="margin-top:12px"><b>Coverage gap:</b> CEA DGR2 ends on report date 21 Dec. The latest PSP delivery date is 22 Dec. CEA does not provide a full renewable outage inventory.</div>
+        </div>
+      </div>
+      <aside class="speaker-notes" hidden><h3>Presenter notes</h3><p>Use an example to separate data quality from data completeness. A 96-interval day can be complete, but a daily interval value still is not state supply. State supply is in a separate PSP table. The CEA outage series ends a day early and cannot diagnose all causes of shortage.</p></aside>
+    </section>
+
+    <section class="slide" data-title="Reruns skip unchanged files and corrections flow to Gold">
+      <div class="kicker">05 Â· Rerun and correction</div>
+      <h2 class="slide-title">Reruns skip unchanged files; corrections flow to Gold</h2>
+      <p class="subtitle">The demonstration runs the actual Silver and Gold builders on a temporary Bronze copy. Use the toggle to inspect before and after values.</p>
+      <div class="timeline">
+        <div class="timeline-step" data-step="1"><b>Copy Bronze</b><p>Clone source tables into a temporary DuckDB</p></div>
+        <div class="timeline-step" data-step="2"><b>Rerun same hash</b><p>Record `SKIPPED`; insert zero Bronze rows</p></div>
+        <div class="timeline-step" data-step="3"><b>New correction hash</b><p>Karnataka energy met +0.10 MU in fixture</p></div>
+        <div class="timeline-step" data-step="4"><b>Rebuild layers</b><p>Real Silver and Gold builders select latest version</p></div>
+      </div>
+      <div class="before-after" id="correctionDemo">
+        <div class="change-box"><span class="eyebrow">Gold before Â· delivery 22 Dec</span><strong id="beforeValue">330.28 MU</strong><small>Energy met Â· calculated required 330.28 MU</small></div>
+        <div class="change-arrow">â†’</div>
+        <div class="change-box"><span class="eyebrow">Gold after correction</span><strong id="afterValue" class="lime">330.38 MU</strong><small>New hash selected Â· required moves with met</small></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px"><button class="toggle" id="correctionToggle" type="button">Show correction path</button><span class="small">Hash change keeps both Bronze versions. Latest ingestion wins for the state/date key.</span></div>
+      <div class="callout" style="margin-top:13px"><b>Demonstration boundary:</b> this is a controlled source-row fixture based on a supplied report, not a corrected live workbook. It leaves `data/power.duckdb` untouched and removes the temporary database.</div>
+      <aside class="speaker-notes" hidden><h3>Presenter notes</h3><p>Describe SHA-256 as a content fingerprint. Unchanged bytes have the same hash and are skipped. A changed value creates a different hash. The demo records the new raw version and checkpoint, rebuilds Silver and Gold, and asserts that Gold selected 330.38 MU. The current correction is 0.10 MU only for demonstration.</p></aside>
+    </section>
+
+    <section class="slide" data-title="The seven-day sample reports no shortage">
+      <div class="kicker">06 Â· State result</div>
+      <h2 class="slide-title">The seven-day sample reports no shortage</h2>
+      <p class="subtitle">PSP delivery dates 16-22 Dec 2026 Â· 3 states Ã— 7 days = 21 state-day observations. Required is calculated as met plus reported shortage.</p>
+      <div class="grid2">
+        <div class="panel">
+          <table class="table"><thead><tr><th>State</th><th class="num">Required MU</th><th class="num">Met MU</th><th class="num">Short MU</th></tr></thead><tbody>
+            <tr><td>Karnataka</td><td class="num">2,286.08</td><td class="num">2,286.08</td><td class="num">0.00</td></tr>
+            <tr><td>Maharashtra</td><td class="num">4,021.64</td><td class="num">4,021.64</td><td class="num">0.00</td></tr>
+            <tr><td>Tamil Nadu</td><td class="num">2,769.41</td><td class="num">2,769.41</td><td class="num">0.00</td></tr>
+            <tr class="total"><td>Three-state total</td><td class="num">9,077.13</td><td class="num">9,077.13</td><td class="num">0.00</td></tr>
+          </tbody></table>
+        </div>
+        <div>
+          <div class="metric-row"><div class="metric"><span class="eyebrow">State-day rows</span><strong>21</strong><span>Complete 3 Ã— 7 view</span></div><div class="metric"><span class="eyebrow">Reported shortage</span><strong class="lime">0.00</strong><span>MU in this sample</span></div><div class="metric"><span class="eyebrow">Total met</span><strong>9,077</strong><span>MU across states and days</span></div></div>
+          <div class="callout" style="margin-top:14px"><b>What this supports:</b> a comparable daily view by state, with a clear record of shortage and the measure used for required energy.</div>
+          <p class="footnote">Zero shortage is a result for these 21 observations only. It is not evidence that the states had no shortage outside this period.</p>
+        </div>
+      </div>
+      <aside class="speaker-notes" hidden><h3>Presenter notes</h3><p>Read the period and denominator. There are seven days for each of the three states, totaling 21 state-day records. All have zero reported shortage. State clearly that required energy is calculated, so required and met match when reported shortage is zero.</p></aside>
+    </section>
+
+    <section class="slide" data-title="CEA adds plant generation and a separate outage signal">
+      <div class="kicker">07 Â· Generation and outages</div>
+      <h2 class="slide-title">CEA adds plant generation and a separate outage signal</h2>
+      <p class="subtitle">Plant generation is daily actual MU from CEA report dates 15-21 Dec. Outage is unavailable capacity in MW, summarized from the CEA state-total row.</p>
+      <div class="grid2">
+        <div class="panel">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><h3>Actual generation by source</h3><span class="tag">15,070.30 MU total</span></div>
+          <div class="bar-list" style="margin-top:17px">
+            <div class="bar-row"><span class="bar-name">Thermal</span><div class="bar-track"><div class="bar-fill" style="width:90.34%"></div></div><span class="bar-num">13,613.46</span></div>
+            <div class="bar-row"><span class="bar-name">Hydro</span><div class="bar-track"><div class="bar-fill" style="width:5.01%;background:var(--blue)"></div></div><span class="bar-num">755.54</span></div>
+            <div class="bar-row"><span class="bar-name">Nuclear</span><div class="bar-track"><div class="bar-fill" style="width:3.15%;background:var(--purple)"></div></div><span class="bar-num">474.74</span></div>
+            <div class="bar-row"><span class="bar-name">Thermal gas turbine</span><div class="bar-track"><div class="bar-fill" style="width:1.32%;background:#ff9d6e"></div></div><span class="bar-num">199.63</span></div>
+            <div class="bar-row"><span class="bar-name">Unspecified</span><div class="bar-track"><div class="bar-fill" style="width:.13%;background:#94a8ad"></div></div><span class="bar-num">18.97</span></div>
+            <div class="bar-row"><span class="bar-name">Diesel generator</span><div class="bar-track"><div class="bar-fill" style="width:.06%;background:var(--red)"></div></div><span class="bar-num">7.96</span></div>
+          </div><div class="footnote">All values MU Â· sum uses CEA plant-level actual rows only Â· no wind or solar plant actuals in this sample.</div>
+        </div>
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Latest reported outage Â· 21 Dec</h3><span class="tag">Capacity MW</span></div>
+          <div class="outage-list" style="margin-top:18px">
+            <div class="outage-row"><span class="outage-name">Karnataka</span><div class="outage-track"><div class="outage-fill" style="width:13%"></div></div><span class="outage-pct">1,871 Â· 13.0%</span></div>
+            <div class="outage-row"><span class="outage-name">Maharashtra</span><div class="outage-track"><div class="outage-fill" style="width:20%"></div></div><span class="outage-pct">6,079 Â· 20.0%</span></div>
+            <div class="outage-row"><span class="outage-name">Tamil Nadu</span><div class="outage-track"><div class="outage-fill" style="width:34.5%"></div></div><span class="outage-pct">7,313 Â· 34.5%</span></div>
+          </div>
+          <div class="rule"></div><div class="stat-line"><strong class="amber">111,447.09</strong><span>MW-days Â· seven CEA report days</span></div>
+          <p class="footnote">Exposure sums daily outage MW. It is not energy unserved or an instantaneous MW reading. CEA coverage ends one report day before PSP.</p>
+        </div>
+      </div>
+      <aside class="speaker-notes" hidden><h3>Presenter notes</h3><p>The report hierarchy needs care. Generation is added from plant-level rows, not unit rows or report totals. Outage cards use state totals. CEA reports conventional generation above its reporting threshold and do not provide a complete renewable outage inventory. Do not infer that a high outage percentage caused a shortage or price change.</p></aside>
+    </section>
+
+    <section class="slide" data-title="Regional exchanges show pair-level energy balance">
+      <div class="kicker">08 Â· Regional exchanges</div>
+      <h2 class="slide-title">Regional exchanges show pair-level energy balance</h2>
+      <p class="subtitle">GRID-INDIA IR-Line section totals for report date 23 Dec 2026. Import, export and net use MU. The displayed net is import minus export.</p>
+      <div class="grid2">
+        <div class="panel"><table class="table"><thead><tr><th>Regional pair</th><th class="num">Import</th><th class="num">Export</th><th class="num">Net</th></tr></thead><tbody>
+          <tr><td>ER (With NER)</td><td class="num">0.67</td><td class="num">21.61</td><td class="num red">-20.94</td></tr>
+          <tr><td>ER (With NR)</td><td class="num">6.42</td><td class="num">75.54</td><td class="num red">-69.12</td></tr>
+          <tr><td>ER (With SR)</td><td class="num">0.00</td><td class="num">118.54</td><td class="num red">-118.54</td></tr>
+          <tr><td>WR (With NR)</td><td class="num">99.16</td><td class="num">143.92</td><td class="num red">-44.76</td></tr>
+          <tr><td>WR (With SR)</td><td class="num">24.49</td><td class="num">201.28</td><td class="num red">-176.79</td></tr>
+        </tbody></table><div class="footnote">Two additional pairs in source table: ER (With WR) and NER (With NR).</div></div>
+        <div>
+          <div class="panel"><span class="eyebrow">Example read</span><h3 style="margin-top:9px">ER with NER</h3><div class="stat-line"><strong>0.67</strong><span>import MU</span><strong class="amber">21.61</strong><span>export MU</span></div><div class="rule"></div><div class="stat-line"><strong class="red">-20.94 MU</strong><span>net under report convention</span></div><p class="small" style="margin-top:10px">The reported export amount exceeds import by 20.94 MU for this pair.</p></div>
+          <div class="callout" style="margin-top:12px"><b>Useful for:</b> identifying the direction and size of pair-level exchange. The table does not identify individual state flows or explain why power moved.</div>
+        </div>
+      </div>
+      <aside class="speaker-notes" hidden><h3>Presenter notes</h3><p>Say that each row is a regional pair. Net is import less export. A negative sign means exports exceed imports under the source's convention. Use the example arithmetic. Do not state which individual state supplied the energy. CrossBorder rows are scheduled international trades and are kept separate from these exchanges.</p></aside>
+    </section>
+
+    <section class="slide" data-title="The MCP model uses only time-ordered price history">
+      <div class="kicker">09 Â· Forecast method</div>
+      <h2 class="slide-title">The MCP model uses time-ordered price history</h2>
+      <p class="subtitle">388 daily weighted MCP observations from 1 Dec 2025 to 23 Dec 2026 Â· forecast target is Rs/MWh Â· features use recent prices and cyclical calendar patterns.</p>
+      <div class="grid2">
+        <div>
+          <div class="feature-grid">
+            <div class="feature"><b>Lag 1</b><span>Previous day's weighted MCP</span></div>
+            <div class="feature"><b>Lag 7</b><span>Same weekday last week</span></div>
+            <div class="feature"><b>Rolling mean 7</b><span>Mean of prior seven days only</span></div>
+            <div class="feature"><b>Calendar cycle</b><span>Sine/cosine for weekday and month</span></div>
+          </div>
+          <div class="callout" style="margin-top:12px"><b>Why sine and cosine?</b> They encode a repeating week/month so Sunday is near Monday and December is near January, without treating calendar labels as a straight numeric scale.</div>
+        </div>
+        <div class="panel">
+          <h3>Alpha selection and backtest</h3>
+          <div class="timeline" style="grid-template-columns:repeat(3,1fr)">
+            <div class="timeline-step" data-step="1"><b>Train portion</b><p>First 70% of dated observations</p></div>
+            <div class="timeline-step" data-step="2"><b>CV tuning</b><p>9 alpha values Â· 5 chronological folds</p></div>
+            <div class="timeline-step" data-step="3"><b>Holdout test</b><p>Final 30% Â· expanding one-step</p></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px"><span class="eyebrow">Mean fold MAE Â· Rs/MWh</span><span class="tag">Lower is better</span></div>
+          <table class="table score-table" style="margin-top:7px"><tbody>
+            <tr class="ridge"><td>Alpha 10</td><td class="num">367.41</td><td>Selected</td></tr>
+            <tr><td>Alpha 3</td><td class="num">367.50</td><td>Near tie</td></tr>
+            <tr><td>Alpha 1</td><td class="num">368.51</td><td></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <p class="footnote">The current Ridge model uses weighted MCP history. Bid and volume inputs are retained in Gold but are not features in this baseline.</p>
+      <aside class="speaker-notes" hidden><h3>Presenter notes</h3><p>Explain Ridge as linear regression with coefficient shrinkage. StandardScaler makes feature magnitudes comparable. Alpha 10 is selected by mean validation MAE, but alpha 3 is almost equal. Five time series folds cover 140 validation observations. The later 30 percent remains for a separate walk-forward comparison.</p></aside>
+    </section>
+
+    <section class="slide" data-title="Ridge modestly beats the previous-day baseline">
+      <div class="kicker">10 Â· Forecast result</div>
+      <h2 class="slide-title">Ridge modestly beats the previous-day baseline</h2>
+      <p class="subtitle">Held-out walk-forward results for 115 dates from 31 Aug to 23 Dec 2026. All models use the same evaluation dates.</p>
+      <div class="grid2">
+        <div class="panel"><table class="table score-table"><thead><tr><th>Model</th><th class="num">MAE<br><small>Rs/MWh</small></th><th class="num">RMSE<br><small>Rs/MWh</small></th><th class="num">MAPE</th></tr></thead><tbody>
+          <tr class="ridge"><td>Ridge Â· alpha 10</td><td class="num">430.20</td><td class="num">548.95</td><td class="num">10.41%</td></tr>
+          <tr><td>Previous day</td><td class="num">447.51</td><td class="num">587.73</td><td class="num">10.93%</td></tr>
+          <tr><td>Previous week</td><td class="num">697.80</td><td class="num">892.64</td><td class="num">17.52%</td></tr>
+        </tbody></table><p class="footnote">MAE and RMSE: lower means smaller typical and large errors. MAPE: mean absolute percentage error; zero actuals excluded.</p></div>
+        <div>
+          <div class="panel"><span class="eyebrow">Next-day forecast</span><h3 style="margin-top:8px">As of 23 Dec 2026</h3><div class="stat-line"><strong class="lime">Rs 5,299.19</strong><span>/ MWh Â· 24 Dec delivery date</span></div><div class="rule"></div><div class="two-col-list"><div class="bullet"><span><b>MAE:</b> 430.20, about 3.9% below previous day.</span></div><div class="bullet"><span><b>RMSE:</b> 548.95, about 6.6% below previous day.</span></div></div></div>
+          <div class="callout" style="margin-top:12px"><b>Read the result carefully:</b> Ridge wins on this test window, but the improvement over yesterday's MCP is modest. One historical window does not prove performance in other seasons.</div>
+        </div>
+      </div>
+      <aside class="speaker-notes" hidden><h3>Presenter notes</h3><p>MAE is the average absolute rupee error. RMSE weights large misses more. MAPE makes errors relative to actual price. Ridge reduces MAE by 17.31 Rs/MWh versus previous day, or about 3.9 percent. This is useful evidence, not a guarantee. Mention the one-regime limitation.</p></aside>
+    </section>
+
+    <section class="slide slide-12" data-title="The product is clear about what it does not know">
+      <div class="kicker">11 Â· Limits and next steps</div>
+      <h2 class="slide-title">The product states what it knows and where evidence ends</h2>
+      <p class="subtitle">The limitations are part of the result. They guide how a decision maker should use the tables and what to collect next.</p>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Current boundaries</h3>
+          <div class="two-col-list" style="margin-top:13px">
+            <div class="bullet"><span><b>Required energy:</b> derived from met + shortage.</span></div>
+            <div class="bullet"><span><b>Shortage finding:</b> zero only in this seven-day sample.</span></div>
+            <div class="bullet"><span><b>CEA coverage:</b> ends 21 Dec, one report day short.</span></div>
+            <div class="bullet"><span><b>Renewables:</b> no wind/solar plant actuals in supplied DGR2.</span></div>
+            <div class="bullet"><span><b>Forecast:</b> one test window and price-only features.</span></div>
+            <div class="bullet"><span><b>Correction demo:</b> controlled row fixture, not a revised workbook.</span></div><div class="bullet"><span><b>Ask Gridline demo:</b> local keyword matching; no OpenAI LLM is invoked.</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="repro-alert"><b>Reproducibility gap:</b> parsed on-demand PSP, IEX, and DGR2 rows are in Bronze in the supplied DuckDB. Original response files are not archived for PSP 22 Dec, IEX 1-23 Dec, and DGR2 21 Dec. Rebuild from the populated database reproduces current Gold. Workbook-only rebuild misses those rows.</div>
+          <div class="panel" style="margin-top:12px"><h3>Inputs that could improve MCP</h3><div class="feature-grid" style="margin-top:10px"><div class="feature"><b>Demand forecast</b><span>System/state forecast known at issue time</span></div><div class="feature"><b>Weather</b><span>Temperature, wind and solar conditions</span></div><div class="feature"><b>Supply</b><span>Outages and renewable availability</span></div><div class="feature"><b>Market</b><span>Bid/volume forecast and fuel costs</span></div></div></div>
+        </div>
+      </div>
+      <aside class="speaker-notes" hidden><h3>Presenter notes</h3><p>Call out the sample-only rebuild gap. The raw row payloads exist in the populated DuckDB, but original downloads are absent. For future MCP work, time-stamp input snapshots as known before delivery. That prevents using future realized data in training or backtests. Also state clearly that Ask Gridline routes questions with a local keyword matcher and does not call an OpenAI language model; an optional LLM classifier exists in code but is not enabled for this demo.</p></aside>
+    </section>
+
+    <section class="slide" data-title="The local demo is ready to show">
+      <div class="kicker">12 Â· Walkthrough plan</div>
+      <h2 class="slide-title">The local demo is ready to show</h2>
+      <p class="subtitle">A short screen recording can follow the evidence in order: curated tables, correction proof, dashboard, then the chatbot answer.</p>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Reproduce the pipeline</h3>
+          <div class="timeline" style="grid-template-columns:repeat(2,1fr)">
+            <div class="timeline-step" data-step="1"><b>Build Silver</b><p><code>python scripts/build_silver.py</code></p></div>
+            <div class="timeline-step" data-step="2"><b>Build Gold</b><p><code>python scripts/build_gold.py</code></p></div>
+            <div class="timeline-step" data-step="3"><b>Forecast MCP</b><p><code>python scripts/forecast_mcp.py</code></p></div>
+            <div class="timeline-step" data-step="4"><b>Correction demo</b><p><code>python scripts/demo_rerun_and_correction.py</code></p></div>
+          </div>
+          <div class="footnote">Use the supplied populated `data/power.duckdb` for the exact current results. See `deliverables/SETUP.md` for full install and backfill commands.</div>
+        </div>
+        <div>
+          <div class="panel"><h3>Show in the dashboard</h3><div class="two-col-list" style="margin-top:12px"><div class="bullet"><span>Filter state and delivery date.</span></div><div class="bullet"><span>Hover chart marks and metric info.</span></div><div class="bullet"><span>Read source mix and outage exposure.</span></div><div class="bullet"><span>Open Ask Gridline and try MCP or shortage.</span></div></div></div>
+          <div class="callout" style="margin-top:12px"><b>Close with the product judgment:</b> separate measures, preserve lineage, show derived fields and limits, and use a simple forecast only when it beats a clear baseline.</div>
+        </div>
+      </div>
+      <aside class="speaker-notes" hidden><h3>Presenter notes</h3><p>Suggested video sequence: introduce the assignment and sources, explain the three layers, read the seven-day result, demonstrate the correction script, open the dashboard and hover a chart, then ask the embedded agent about the MCP forecast. End by naming the on-demand archive gap and proposed MCP features.</p></aside>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-left"><span class="foot-brand">GRIDLINE</span><span>Power intelligence &#183; local walkthrough</span></div>
+    <div style="display:flex;align-items:center;gap:7px"><button class="nav-btn" id="prev" aria-label="Previous slide">&#8592;</button><div class="nav-dots" id="navDots"></div><span class="counter" id="counter">01 / 12</span><button class="nav-btn" id="next" aria-label="Next slide">&#8594;</button></div>
+    <div class="footer-right"><button class="nav-btn" id="notesButton" aria-label="Toggle presenter notes">N</button><span>Presenter notes</span><span class="keyhint">F fullscreen</span></div>
+  </footer>
+</div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')];let current=0;
+  const dots=document.getElementById('navDots'),counter=document.getElementById('counter'),progress=document.getElementById('progress');
+  slides.forEach((slide,index)=>{const b=document.createElement('button');b.className='nav-dot';b.type='button';b.title=`${index+1}. ${slide.dataset.title}`;b.setAttribute('aria-label',b.title);b.addEventListener('click',()=>showSlide(index));dots.appendChild(b)});
+  function showSlide(index){current=Math.max(0,Math.min(slides.length-1,index));slides.forEach((s,i)=>{s.classList.toggle('active',i===current);s.setAttribute('aria-hidden',i===current?'false':'true')});[...dots.children].forEach((d,i)=>d.classList.toggle('active',i===current));counter.textContent=`${String(current+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;progress.style.width=`${100*(current+1)/slides.length}%`;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===slides.length-1;document.title=`${slides[current].dataset.title} | Power Intelligence`;}
+  document.getElementById('prev').addEventListener('click',()=>showSlide(current-1));document.getElementById('next').addEventListener('click',()=>showSlide(current+1));
+  window.addEventListener('keydown',event=>{if(event.target.matches('button,a,input,textarea,select'))return;if(['ArrowRight','PageDown',' '].includes(event.key)){event.preventDefault();showSlide(current+1)}else if(['ArrowLeft','PageUp'].includes(event.key)){event.preventDefault();showSlide(current-1)}else if(event.key==='Home')showSlide(0);else if(event.key==='End')showSlide(slides.length-1);else if(event.key.toLowerCase()==='n')toggleNotes();else if(event.key.toLowerCase()==='f')toggleFullscreen()});
+  function toggleNotes(){const note=slides[current].querySelector('.speaker-notes');if(!note)return;const visible=!note.hidden;document.querySelectorAll('.speaker-notes').forEach(n=>n.hidden=true);if(!visible)note.hidden=false}
+  function toggleFullscreen(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}
+  document.getElementById('notesButton').addEventListener('click',toggleNotes);document.getElementById('notesButton').addEventListener('dblclick',toggleFullscreen);
+  document.querySelectorAll('[data-layer]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-layer]').forEach(b=>b.classList.toggle('selected',b===button));const content={bronze:'<b>Bronze:</b> raw source rows stay in DuckDB with hashes and file lineage. Identical successful hashes are skipped. The ingestion log and checkpoint preserve run state.',silver:'<b>Silver:</b> parse payloads into typed fields, separate report and delivery dates, normalize names and units, keep hierarchy and quality flags, and retain Bronze provenance.',gold:'<b>Gold:</b> select the latest version by business key, build state/day metrics, aggregate CEA plant rows only, use outage state totals, and expose separate exchange and MCP tables.'};document.getElementById('flowDetail').innerHTML=content[button.dataset.layer]}));
+  let corrected=false;document.getElementById('correctionToggle').addEventListener('click',event=>{corrected=!corrected;event.currentTarget.textContent=corrected?'Correction selected in Gold':'Show correction path';document.getElementById('beforeValue').style.opacity=corrected?'.55':'1';document.getElementById('afterValue').style.textDecoration=corrected?'underline':'none'});
+  showSlide(0);
+</script>
+</body>
+</html>
+

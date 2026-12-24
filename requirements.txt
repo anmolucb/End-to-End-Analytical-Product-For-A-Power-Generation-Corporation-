@@ -1,0 +1,57 @@
+﻿# Tabular ingestion, transformations, and forecast feature frames. Used by
+# scripts/*_ingestion.py, scripts/backfill_*.py, scripts/build_silver.py,
+# and scripts/forecast_mcp.py for parsing and shaping source rows.
+pandas>=2.2.0
+# Numeric arrays and calculations for the MCP forecast and its error metrics
+# in scripts/forecast_mcp.py.
+numpy>=1.26.0
+# Excel .xlsx reader used by pandas read_excel in scripts/iex_ingestion.py,
+# scripts/backfill_mcp.py, and the relevant workbook parsing paths.
+openpyxl>=3.1.0
+# Legacy Excel .xls reader used by pandas read_excel for GRID-INDIA PSP and
+# CEA DGR2 workbooks in scripts/grid_india_ingestion.py,
+# scripts/npp_india_ingestion.py, and their backfill scripts.
+xlrd>=2.0.1
+
+# Parquet interchange support for pandas/DuckDB workflows and local dataset
+# inspection. The current pipeline primarily persists tables in DuckDB;
+# this package is available for Parquet input/output interoperability.
+pyarrow>=18.0.0
+
+# Embedded analytical database engine used throughout scripts/build_*.py,
+# scripts/*_ingestion.py, scripts/backfill_*.py, scripts/forecast_mcp.py,
+# scripts/power_qa_agent.py, and scripts/dashboard.py to store/query Bronze,
+# Silver, and Gold tables in data/power.duckdb.
+duckdb>=1.2.0
+
+# Ridge regression, chronological time-series splits, scaling, and model
+# pipelines for the weighted-MCP forecast and walk-forward evaluation in
+# scripts/forecast_mcp.py.
+scikit-learn>=1.5.0
+
+# Plotting library reserved for local analytical plots; no current Python
+# script imports it (the dashboard charts are rendered in dashboard.html).
+matplotlib>=3.9.0
+
+# HTTP client used to download IEX, GRID-INDIA, and CEA source files, with
+# sessions/retries, in scripts/iex_ingestion.py, grid_india_ingestion.py,
+# and npp_india_ingestion.py.
+requests>=2.32.0
+
+# HTML parser used by scripts/grid_india_ingestion.py to discover PSP Excel
+# download links from the GRID-INDIA report page.
+beautifulsoup4>=4.12.0
+
+# Load local environment variables when configured; intended for secrets such
+# as OPENAI_API_KEY during optional LLM classification. Current scripts read
+# os.environ directly and do not import this package.
+python-dotenv>=1.0.1
+
+# Optional OpenAI client imported lazily by scripts/power_qa_agent.py only
+# when OPENAI_API_KEY is present and POWER_QA_USE_OPENAI=1. The delivered
+# demo does not invoke an LLM: it uses local keyword matching instead.
+openai>=1.60.0
+
+# Test runner for project checks and future automated tests; no test suite is
+# currently included in the repository.
+pytest>=8.0.0
