@@ -1,0 +1,6 @@
+# Local-only notes and generated files
+.local_notes/
+.venv/
+runtime/logs/
+__pycache__/
+*.py[cod]
